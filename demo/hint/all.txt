@@ -1,0 +1,221 @@
+src/main/resources/static
+
+1. GREETING SYSTEM
+📄 greeting.html
+<!DOCTYPE html>
+<html>
+<body>
+<h2>Greeting</h2>
+<form action="/greet" method="get">
+    Name: <input type="text" name="name">
+    <button type="submit">Greet</button>
+</form>
+</body>
+</html>
+📄 GreetingController.java
+package com.example.demo.greeting;
+
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+public class GreetingController {
+
+    @GetMapping("/greet")
+    public String greet(@RequestParam String name) {
+        return "Hello " + name + ", Welcome!";
+    }
+}
+
+
+🔐 2. LOGIN VALIDATOR
+📄 login.html
+<!DOCTYPE html>
+<html>
+<body>
+<h2>Login</h2>
+<form action="/login" method="get">
+    Username: <input type="text" name="user"><br><br>
+    Password: <input type="password" name="pass"><br><br>
+    <button type="submit">Login</button>
+</form>
+</body>
+</html>
+📄 LoginController.java
+package com.example.demo.login;
+
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+public class LoginController {
+
+    @GetMapping("/login")
+    public String login(@RequestParam String user, @RequestParam String pass) {
+
+        if (user.equals("admin") && pass.equals("1234")) {
+            return "Login Successful";
+        } else {
+            return "Invalid Login";
+        }
+    }
+}
+
+
+
+📧 3. EMAIL VALIDATION
+📄 email.html
+<!DOCTYPE html>
+<html>
+<body>
+<h2>Email Validation</h2>
+<form action="/validate-email" method="get">
+    Email: <input type="text" name="email">
+    <button type="submit">Check</button>
+</form>
+</body>
+</html>
+📄 EmailController.java
+package com.example.demo.email;
+
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+public class EmailController {
+
+    @GetMapping("/validate-email")
+    public String validate(@RequestParam String email) {
+
+        if (email.matches("^[A-Za-z0-9+_.-]+@(.+)$")) {
+            return "Valid Email";
+        } else {
+            return "Invalid Email";
+        }
+    }
+}
+
+
+📱 4. MOBILE VALIDATION
+📄 mobile.html
+<!DOCTYPE html>
+<html>
+<body>
+<h2>Mobile Validation</h2>
+<form action="/validate-mobile" method="get">
+    Mobile: <input type="text" name="mobile">
+    <button type="submit">Check</button>
+</form>
+</body>
+</html>
+📄 MobileController.java
+package com.example.demo.mobile;
+
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+public class MobileController {
+
+    @GetMapping("/validate-mobile")
+    public String validate(@RequestParam String mobile) {
+
+        if (mobile.matches("^[0-9]{10}$")) {
+            return "Valid Mobile Number";
+        } else {
+            return "Invalid Mobile Number";
+        }
+    }
+}
+
+
+
+🗳️ 5. VOTING ELIGIBILITY
+📄 vote.html
+<!DOCTYPE html>
+<html>
+<body>
+<h2>Voting Eligibility</h2>
+<form action="/vote" method="get">
+    Age: <input type="number" name="age">
+    <button type="submit">Check</button>
+</form>
+</body>
+</html>
+📄 VoteController.java
+package com.example.demo.vote;
+
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+public class VoteController {
+
+    @GetMapping("/vote")
+    public String check(@RequestParam int age) {
+
+        if (age >= 18) {
+            return "Eligible to Vote";
+        } else {
+            return "Not Eligible";
+        }
+    }
+}
+▶️ HOW TO RUN
+Step 1:
+mvn spring-boot:run
+Step 2: Open in browser (based on your port)
+
+Example:
+
+http://localhost:8086/greeting.html
+http://localhost:8086/login.html
+http://localhost:8086/email.html
+http://localhost:8086/mobile.html
+http://localhost:8086/vote.html
+http://localhost:8086/course.html
+
+
+
+COURSE REGISTRATION SYSTEM
+📄 1. course.html (User Input Page)
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Course Registration</h2>
+
+<form action="/register-course" method="get">
+    Student Name: <input type="text" name="name"><br><br>
+    Email: <input type="text" name="email"><br><br>
+    
+    Course:
+    <select name="course">
+        <option value="Java">Java</option>
+        <option value="Python">Python</option>
+        <option value="DBMS">DBMS</option>
+    </select>
+    <br><br>
+
+    <button type="submit">Register</button>
+</form>
+
+</body>
+</html>
+📄 2. CourseController.java
+package com.example.demo.course;
+
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+public class CourseController {
+
+    @GetMapping("/register-course")
+    public String register(
+            @RequestParam String name,
+            @RequestParam String email,
+            @RequestParam String course) {
+
+        // simple validation
+        if (!email.matches("^[A-Za-z0-9+_.-]+@(.+)$")) {
+            return "Invalid Email!";
+        }
+
+        return "Student " + name + " successfully registered for " + course + " course.";
+    }
+}
