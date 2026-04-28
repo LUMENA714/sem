@@ -1,0 +1,396 @@
+mvn -version
+
+mvn compile
+
+mvn install
+
+mvn spring-boot:run
+
+gradle -version
+
+gradle init
+
+
+gradle run
+  plugins
+{
+id 'java'
+}
+gradle createJar
+
+task createJar(type: Jar)
+{
+from sourceSets.main.output
+archiveFileName = "my-project.jar"
+}
+
+
+
+
+
+
+
+Ex No. 6 Create a Maven build pipeline in Azure
+
+1. Sign in to Azure:
+
+Go to Azure DevOps and create an organization.
+
+2. Create a New Project:
+
+Create a new one by clicking on "New project" on the Azure DevOps dashboard.
+
+3. Create Azure Pipeline:
+
+Navigate to Pipelines > Pipelines in the Azure DevOps dashboard.
+Click on "New pipeline" to create a new pipeline.
+
+CCS342DevOps Lab LICET/CSE/R2021/Sem06
+
+52 Prepared By: Ms J Limsa Joshi, AP/CSE/LICET
+
+azure-pipelines.yml
+• Use “New pipeleine” in “Pipilenes -> Builds” in Azure DevOps project.
+• Connect to GitHub and select your repo. You may want to install Azure DevOps
+GitHub app and grant access to your GitHub repo.
+• Select “Maven” in “Configure your pipeline” step.
+• Create new pipeline and push
+alogn with the source code and run build.
+• As the result you will get:
+
+1. CI pipeline configued in Azure DevOps
+2. azure-pipelines.ymlconfig in your repo
+
+to your repo to keep it
+
+Define the Maven goals and options, such as clean, compile, package, test, etc., based on
+your project's needs.
+Ensure you have the necessary plugins and dependencies configured in your pom.xml file.
+Configure Azure DevOps CI pipeline:
+
+CCS342DevOps Lab LICET/CSE/R2021/Sem06
+
+53 Prepared By: Ms J Limsa Joshi, AP/CSE/LICET
+4. Save and Run Pipeline:
+Once configured the pipeline, save the changes to the YAML file.
+Optionally, you can run a manual build to test the pipeline's functionality and verify that the
+Maven build process executes successfully.
+5. Review Build Results:
+After the pipeline runs, review the build results, logs, and any errors or warnings.
+Azure DevOps provides detailed reports and insights into the build process, including test
+results if you've configured testing tasks in your pipeline.
+6. Add Additional Tasks (Optional):
+Depending on your project's requirements, add additional tasks to the pipeline, such as
+deploying artifacts to Azure services, running integration tests, or generating build artifacts.
+7. Configure Deployment (Optional):
+If the pipeline includes deployment tasks, configure the deployment targets and settings
+accordingly. Deploy Maven artifacts to Azure App Service, Azure Kubernetes Service
+(AKS), Azure Functions, or any other Azure resources.
+
+CCS342DevOps Lab LICET/CSE/R2021/Sem06
+
+54 Prepared By: Ms J Limsa Joshi, AP/CSE/LICET
+Steps to create a Self-Hosted Agent
+1. Open your web browser and log in to your Azure DevOps account.
+2. Navigate to your Azure DevOps project and click on Project settings in the left side of the page.
+3. Click on Agent Pools under Pipelines and click on Add pool.
+
+1. Select Pool-type as Self-hosted, give it a name, grant access to all pipellines and click
+on Create.
+
+CCS342DevOps Lab LICET/CSE/R2021/Sem06
+
+55 Prepared By: Ms J Limsa Joshi, AP/CSE/LICET
+2. Click on the created agent
+
+Click on New agent. It will show the below screen. Just follow
+the steps to create the agent. Click on the Download button to download the agent.
+
+3. Extract the downloaded agent package to a directory on your system.
+
+4. Run the configuration script. The configuration script will prompt for your Azure Organization
+account URL and a personal access token (PAT).
+5. To generate a PAT, go to Azure DevOps account, click on the small icon on the left side of
+the profile picture in the top-right corner, and select Personal access tokens from the
+dropdown menu.
+
+CCS342DevOps Lab LICET/CSE/R2021/Sem06
+
+56 Prepared By: Ms J Limsa Joshi, AP/CSE/LICET
+6. Generate a new token with appropriate permissions for the agent.
+
+CCS342DevOps Lab LICET/CSE/R2021/Sem06
+
+57 Prepared By: Ms J Limsa Joshi, AP/CSE/LICET
+7. Run the configuration file “config.cmd”. Enter the Organization URL, PAT created in the
+previous step, Agent pool name created in step 4 and enter a new name for the agent
+or press enter for taking the system name as default.
+
+8. Execute “run.cmd” to run the agent
+
+9. After completing the configuration, the agent will register itself with the specified agent pool
+in Azure DevOps. Now, go back to agent pool
+
+Select the created Agent Pool (TestAgent),
+
+you will see the agent (MyAgent) online.
+
+
+
+58 Prepared By: Ms J Limsa Joshi, AP/CSE/LICET
+10. Now use the self-hosted agent in the pipeline
+
+
+
+
+
+
+
+
+regression
+
+
+. Define Your azure-pipelines.yml File
+Modify the pipeline YAML to include Maven build and regression tests.
+trigger:
+- main # Adjust as per your branch strategy
+pool:
+vmImage: 'ubuntu-latest' # You can use self hosted agent
+steps:
+- task: Maven@3
+displayName: 'Maven Build and Regression Test'
+inputs:
+mavenPomFile: 'pom.xml' # Ensure the correct path to your pom.xml
+goals: 'clean test'
+publishJUnitResults: true # Publish JUnit test results
+testResultsFiles: '**/target/surefire-reports/TEST-*.xml'
+3. Configure Your pom.xml for Regression Testing
+Ensure your pom.xml includes a test framework like JUnit or TestNG and the necessary
+dependencies.
+JUnit Example in pom.xml
+<dependencies>
+<!-- JUnit Dependency -->
+<dependency>
+<groupId>junit</groupId>
+<artifactId>junit</artifactId>
+<version>4.13.2</version>
+<scope>test</scope>
+</dependency>
+</dependencies>
+<dependency>
+<groupId>org.mockito</groupId>
+<artifactId>mockito-core</artifactId>
+<version>5.5.0</version>
+<scope>test</scope>
+</dependency>
+<build>
+<plugins>
+<plugin>
+<groupId>org.apache.maven.plugins</groupId>
+<artifactId>maven-surefire-plugin</artifactId>
+<version>3.1.2</version>
+</plugin>
+</plugins>
+</build>
+4. Commit and Push the YAML
+Save and commit the azure-pipelines.yml file to your repository. This will trigger the pipeline
+execution.
+5. Monitor Pipeline Execution
+● Navigate to Azure DevOps → Pipelines.
+● Select your pipeline run to check the status.
+● View logs and ensure regression tests pass.
+Sample code for Login Form and JUnit Test Case for Login Form
+login.html
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Login page</title>
+</head>
+<body>
+<h1>Login page</h1>
+<form th:action="@{/login}" method="post">
+<label for="username">Username</label>:
+<input type="text" id="username" name="username" autofocus="autofocus" /> <br />
+<label for="password">Password</label>:
+<input type="password" id="password" name="password" /> <br />
+<input type="submit" value="Login" />
+</form>
+
+
+<p th:if="${error}" th:text="${error}" style="color: red;"></p>
+<div align="left">
+<h3><a th:href="@{/register}">Register</a></h3>
+</div>
+</body>
+</html>
+Create database Demo;
+Use Demo
+CREATE TABLE login
+(
+username VARCHAR(50),
+password VARCHAR(50)
+);
+Select * from login
+INSERT INTO login (username, password)
+VALUES ('lumena', 'lumena@123');
+Login.java
+@Entity
+@Table(name = "login")
+public class Login {
+@Id
+public String username;
+public String password;
+public Login() {
+}
+public Login(String username, String password) {
+this.username = username;
+this.password = password;
+}
+public String getUsername() {
+return username;
+}
+public void setUsername(String username) {
+this.username = username;
+}
+public String getPassword() {
+return password;
+}
+public void setPassword(String password) {
+this.password = password;
+}
+}
+LoginRepo.java
+@Repository
+public interface LoginRepo extends JpaRepository<Login, String> {
+Login findByUsernameAndPassword(String username, String password);
+}
+LoginService.java
+@Service
+public class LoginService {
+@Autowired
+private LoginRepo rep;
+public Login log(String username, String password) {
+Login user = rep.findByUsernameAndPassword(username, password);
+return user;
+}
+}
+LoginController.java
+@Controller
+public class LoginController {
+@Autowired
+private LoginService service;
+@GetMapping("/")
+public String showLoginPage() {
+return "login";
+}
+@PostMapping("/login")
+public String processLogin(@RequestParam String username,
+@RequestParam String password,
+Model model) {
+Login user = service.log(username, password);
+if (user != null) {
+return "redirect:/welcome";
+} else {
+model.addAttribute("error", "Invalid username or password");
+return "login";
+}
+}
+@GetMapping("/welcome")
+public String showWelcomePage() {
+return "welcome";
+}
+application.properties
+spring.datasource.url=jdbc:mysql://localhost:3306/Demo
+spring.datasource.username=root
+spring.datasource.password=Password@123
+welcome.html
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org">
+<head>
+<link rel="stylesheet"
+href="https://stackpath.bootstrapcdn.com/bootswatch/4.5.2/cosmo/bootstrap.min.css" />
+<script src= "https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"
+></script>
+</head>
+<body>
+<div>
+<h2 >Student Course Registation</h2>
+<tr>
+<div align = "left" >
+<h3><a th:href="@{'/new'}">Add new</a></h3>
+</div>
+</tr>
+<tr>
+<div class="col-sm-5" align = "center">
+<div class="panel-body" align = "center" >
+<table class="table">
+<thead class="thead-dark">
+<tr>
+<th>Student ID</th>
+<th>Student Name</th>
+<th>Course</th>
+<th>Fee</th>
+<th>Edit</th>
+<th>Delete</th>
+</tr>
+</thead>
+<tbody>
+<tr th:each="student : ${liststudent}">
+<td th:text="${student.id}">Student ID</td>
+<td th:text="${student.studentname}">StudentName</td>
+<td th:text="${student.course}">Course</td>
+<td th:text="${student.fee}">Fee</td>
+<td>
+<a th:href="@{'/edit/' + ${student.id}}">Edit</a>
+</td>
+<td>
+<a th:href="@{'/delete/' + ${student.id}}">Delete</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</tr>
+</tbody>
+</table>
+<!--<a th:href="@{/logout}">Logout</a>-->
+<form th:action="@{/logout}" method="get">
+<button type="submit">Logout</button>
+</form>
+</body>
+</html>
+LoginControllerTest.java
+import static org.mockito.Mockito.when;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+@SpringBootTest
+@AutoConfigureMockMvc
+public class LoginControllerTest {
+@Autowired
+private MockMvc mockMvc;
+@MockBean
+private LoginService loginService;
+@Test
+public void testSuccessfulLogin() throws Exception {
+Login user = new Login();
+user.setUsername("admin");
+when(loginService.log(anyString(), anyString())).thenReturn(user);
+mockMvc.perform(post("/login")
+.param("username", "admin")
+.param("password", "password"))
+.andExpect(status().is3xxRedirection())
+.andExpect(redirectedUrl("/welcome"));
+}
+@Test
+public void testFailedLogin() throws Exception {
+when(loginService.log(anyString(), anyString())).thenReturn(null);
+mockMvc.perform(post("/login")
+.param("username", "invalidUser")
+.param("password", "wrongPass"))
+.andExpect(status().isOk())
+.andExpect(view().name("login"))
+.andExpect(model().attributeExists("error"));
+}}

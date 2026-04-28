@@ -1,0 +1,90 @@
+package com.controller;
+
+import com.model.Course;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@Controller
+public class CourseController {
+
+    List<Course> courses = new ArrayList<>();
+
+    @GetMapping("/")
+    public String home(Model model) {
+        model.addAttribute("courses", courses);
+        return "index";
+    }
+
+    @PostMapping("/add")
+    public String addCourse(@RequestParam String name) {
+        courses.add(new Course(name));
+        return "redirect:/";
+    }
+}
+
+
+
+
+
+package com.example.coursereg;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication(scanBasePackages = {"com.controller", "com.model"})
+public class CourseregApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(CourseregApplication.class, args);
+    }
+}
+
+
+
+
+
+
+
+
+package com.model;
+
+public class Course {
+
+    private String name;
+
+    public Course() {
+    }
+
+    public Course(String name) {
+        this.name = name;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+}
+
+
+
+
+
+java/com
+controller
+CourseController.java
+example/coursereg
+CourseregApplication.java
+model
+Course.java
+
+
+
+
+
