@@ -219,3 +219,196 @@ public class CourseController {
         return "Student " + name + " successfully registered for " + course + " course.";
     }
 }
+
+
+
+
+Step 3: Run project (check it works)
+gradle run
+🔷 2. Initialize Git
+git init
+git add .
+git commit -m "Initial Gradle project"
+🔷 3. Create a File to Modify
+
+Open:
+
+src/main/java/App.java
+
+Example content:
+
+public class App {
+    public static void main(String[] args) {
+        System.out.println("Hello World");
+    }
+}
+🔷 4. Create Branch
+git checkout -b feature
+🔷 5. Modify Code in Feature Branch
+
+Edit App.java:
+
+public class App {
+    public static void main(String[] args) {
+        System.out.println("Hello from Feature Branch");
+    }
+}
+git add .
+git commit -m "Feature branch change"
+🔷 6. Switch Back to Main
+git checkout main
+🔷 7. Modify SAME LINE Differently
+
+Edit App.java:
+
+public class App {
+    public static void main(String[] args) {
+        System.out.println("Hello from Main Branch");
+    }
+}
+git add .
+git commit -m "Main branch change"
+🔥 8. Create Merge Conflict
+git merge feature
+
+👉 You’ll get:
+
+CONFLICT (content): Merge conflict in App.java
+🔍 9. See Conflict in File
+
+Open App.java:
+
+<<<<<<< HEAD
+System.out.println("Hello from Main Branch");
+=======
+System.out.println("Hello from Feature Branch");
+>>>>>>> feature
+🛠️ 10. Resolve Conflict
+
+Edit to final version:
+
+public class App {
+    public static void main(String[] args) {
+        System.out.println("Hello from Main + Feature Branch");
+    }
+}
+🔷 11. Complete Merge
+git add App.java
+git commit -m "Resolved merge conflict"
+🔷 12. Verify
+git log --oneline --graph
+
+
+
+
+
+
+
+
+
+
+
+1. build.gradle (VERY IMPORTANT)
+
+Create this file in your project root:
+
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.3.0'
+    id 'io.spring.dependency-management' version '1.1.5'
+}
+
+group = 'com.example'
+version = '0.0.1-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+🧩 2. Main Class (Spring Boot)
+📄 DemoApplication.java
+package com.example.demo;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class DemoApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(DemoApplication.class, args);
+    }
+}
+🧩 3. Course Controller
+📄 CourseController.java
+package com.example.demo.course;
+
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+public class CourseController {
+
+    @GetMapping("/register-course")
+    public String register(
+            @RequestParam String name,
+            @RequestParam String email,
+            @RequestParam String course) {
+
+        if (!email.matches("^[A-Za-z0-9+_.-]+@(.+)$")) {
+            return "Invalid Email!";
+        }
+
+        return "Student " + name + " successfully registered for " + course + " course.";
+    }
+}
+🧩 4. HTML Page
+📄 course.html
+
+📁 Place in:
+
+src/main/resources/static
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Course Registration</h2>
+
+<form action="/register-course" method="get">
+    Name: <input type="text" name="name"><br><br>
+    Email: <input type="text" name="email"><br><br>
+
+    Course:
+    <select name="course">
+        <option value="Java">Java</option>
+        <option value="Python">Python</option>
+        <option value="DBMS">DBMS</option>
+    </select>
+    <br><br>
+
+    <button type="submit">Register</button>
+</form>
+
+</body>
+</html>
+▶️ 5. How to Run (Gradle)
+Option 1 (Recommended)
+gradlew bootRun
+Option 2 (if gradle installed)
+gradle bootRun
+🌐 6. Open in browser
+http://localhost:8080/course.html
+✅ Output Example
+Student Lumena successfully registered for Java course.
